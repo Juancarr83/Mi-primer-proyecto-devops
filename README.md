@@ -4,7 +4,7 @@
 ![Terraform](https://img.shields.io/badge/Terraform-IaC-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Multi--stage-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-18--Alpine-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20--Alpine-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 
 Un proyecto DevOps integral que demuestra la automatización de infraestructura como código (IaC), la optimización de contenedores y la orquestación de servicios mediante las mejores prácticas de la industria *Cloud Native*.
 
@@ -29,7 +29,7 @@ Este repositorio contiene la arquitectura completa de una aplicación web modern
   * Posibilidad de incremento con servicios como EC2, RDS, S3 a petición.
 
 * **Empaquetado de Aplicación (Docker)**:
-  * Arquitectura **Multi-Stage** basada en `node:18-alpine` para reducir la superficie de ataque y optimizar el tamaño de la imagen final.
+  * Arquitectura **Multi-Stage** basada en `node:20-alpine` para reducir la superficie de ataque y optimizar el tamaño de la imagen final.
   * Ejecución bajo un usuario no-root por seguridad.
 
 * **Orquestación en Kubernetes**:
