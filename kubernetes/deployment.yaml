@@ -30,14 +30,18 @@ spec:
             # 🩺 Sonda de disponibilidad (indica cuándo el pod puede recibir tráfico)
         readinessProbe:
           httpGet:
-            path: /
+            path: /healthz
             port: 3000
           initialDelaySeconds: 5  # Espera 5 segundos antes de la primera comprobación
           periodSeconds: 10       # Repite la comprobación cada 10 segundos
+          timeoutSeconds: 2       # Tiempo máximo de espera para la respuesta
+          failureThreshold: 3     # Si falla 3 veces consecutivas, el pod se marca como no listo
         # 💓 Sonda de vida (indica si el contenedor sigue funcionando correctamente)
         livenessProbe:
           httpGet:
-            path: /
+            path: /healthz
             port: 3000
           initialDelaySeconds: 15 # Espera 15 segundos a que la app arranque por completo
           periodSeconds: 20       # Comprueba el estado cada 20 segundos
+          timeoutSeconds: 2       # Tiempo máximo de espera para la respuesta
+          failureThreshold: 3     # Si falla 3 veces consecutivas, Kubernetes reinicia el contenedor
