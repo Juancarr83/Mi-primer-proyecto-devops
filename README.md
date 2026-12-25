@@ -5,7 +5,8 @@
 ![Docker](https://img.shields.io/badge/Docker-Multi--stage-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-20--Alpine-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![CI - Validation](https://img.shields.io/github/actions/workflow/status/Juancarr83/Mi-primer-proyecto-devops/ci.yml?branch=main&style=for-the-badge&label=CI%20Pipeline)](https://github.com/Juancarr83/Mi-primer-proyecto-devops/actions)
+[![CI - Validation](https://github.com/Juancarr83/Mi-primer-proyecto-devops/actions/workflows/TU_WORKFLOW.yml/badge.svg?branch=main)](https://github.com/Juancarr83/Mi-primer-proyecto-devops/actions/workflows/ci.yml)
+
 
 Un proyecto DevOps integral que demuestra la automatización de infraestructura como código (IaC), la optimización de contenedores y la orquestación de servicios mediante las mejores prácticas de la industria *Cloud Native*.
 
