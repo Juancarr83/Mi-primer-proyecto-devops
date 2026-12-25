@@ -5,6 +5,7 @@
 ![Docker](https://img.shields.io/badge/Docker-Multi--stage-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-20--Alpine-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![CI - Validation](https://img.shields.io/github/actions/workflow/status/Juancarr83/Mi-primer-proyecto-devops/ci.yml?branch=main&style=for-the-badge&label=CI%20Pipeline)](https://github.com/Juancarr83/Mi-primer-proyecto-devops/actions)
 
 Un proyecto DevOps integral que demuestra la automatización de infraestructura como código (IaC), la optimización de contenedores y la orquestación de servicios mediante las mejores prácticas de la industria *Cloud Native*.
 
@@ -16,7 +17,8 @@ Este repositorio contiene la arquitectura completa de una aplicación web modern
 
 1. **Infraestructura como Código (IaC)**: Provisionamiento de red modular y altamente accesible en **AWS** con **Terraform**.
 2. **Contenerización Eficiente**: Construcción de una imagen ultraligera con **Docker Multi-stage builds**.
-3. **Orquestación y Alta Disponibilidad**: Despliegue supervisado en **Kubernetes** con controles de salud de producción.
+3. **Orquestación y Alta Disponibilidad**: Despliegue supervisado en **Kubernetes** con sondas en `/healthz`.
+4. **Integración Continua (CI)**: Validación automática de Terraform, build de Docker y chequeo de manifiestos en cada PR.
 
 ---
 
@@ -28,15 +30,16 @@ Este repositorio contiene la arquitectura completa de una aplicación web modern
   * Tablas de enrutamiento explícitas estableciendo un orden de pasos con `depends_on`.
   * Posibilidad de incremento con servicios como EC2, RDS, S3 a petición.
 
-* **Empaquetado de Aplicación (Docker)**:
+* **Empaquetado de Aplicación (Node.js + Docker)**:
+  * API ligera con endpoint `GET /healthz` (respuesta rápida sin dependencias externas).
   * Arquitectura **Multi-Stage** basada en `node:20-alpine` para reducir la superficie de ataque y optimizar el tamaño de la imagen final.
   * Ejecución bajo un usuario no-root por seguridad.
 
 * **Orquestación en Kubernetes**:
   * **Deployment declarativo** con 2 réplicas para garantizar la tolerancia a fallos.
   * Limite estricto de recursos de CPU y RAM (`requests` / `limits`) para evitar saturación!.
-  * **Sondas de Salud**: `livenessProbe` para autorecuperación y `readinessProbe` para balanceo de carga sin caídas de servicio.S
-  * **Service (NodePort)** para la exposición y balanceo interno de red.
+  * **Sondas de Salud**: `livenessProbe` para autorecuperación y `readinessProbe` para balanceo de carga sin caídas de servicio, ambas apuntando a `/healthz`.
+  * **Service (NodePort)** para la exposición y balanceo interno en laboratorio.
 
 ---
 
@@ -48,7 +51,8 @@ Este repositorio contiene la arquitectura completa de una aplicación web modern
 | **IaC** | Terraform | Automatización declarativa de recursos cloud |
 | **Contenedores** | Docker | Construcción multi-stage de imágenes pequeñas y seguras |
 | **Orquestación** | Kubernetes (`kind` / `kubectl`) | Gestión del ciclo de vida, réplicas y salud del servicio |
-| **Backend** | Node.js / Express | API ligera utilizada como aplicación de prueba |
+| **CI/CD** | GitHub Actions | Validación en ramas y Pull Requests |
+| **Backend** | Node.js / Express | API ligera con enpoint `/healthz`para pruebas |
 
 ---
 
@@ -56,6 +60,9 @@ Este repositorio contiene la arquitectura completa de una aplicación web modern
 
 ```bash
 .
+├── .github/
+│   └── workflows/
+│       └── ci.yml      # Pipeline CI: Terraform, Docker build y validación K8s
 ├── terraform/          # Módulo IaC: VPC, Subnets, Gateways, Route Tables
 │   ├── main.tf
 │   ├── variables.tf
@@ -78,6 +85,12 @@ Este repositorio contiene la arquitectura completa de una aplicación web modern
 ```
 
 ---
+
+## 🔎 Decisiones Técnicas y Troubleshooting Real
+
+**Contexto de build en CI:** Al activar GitHub Actions, el docker build falló al buscar package.json en la raíz porque el código está en app/. Se ajustó el contexto del pipeline a ./app y se validó mediante PR hasta dejar el check en verde.
+**Flujo de trabajo Git:** Cambios integrados mediante ramas cortas, Pull Requests con checks obligatorios y sincronización limpia de main.
+**Estado actual:** Pipeline en verde en main, /healthz operativo y sondas configuradas.
 
 ## 🚀 Inicio Rápido / Guía de Despliegue
 
